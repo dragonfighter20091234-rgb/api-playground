@@ -4,7 +4,7 @@ A focused API workspace for learning, prototyping, and exploring a safe local de
 
 ## Screenshot
 
-![Apiary API Playground workspace](docs/screenshots/api-playground.jpg)
+![Apiary API Playground workspace preview](docs/screenshots/api-playground-preview.svg)
 
 ## Features
 
