@@ -16,9 +16,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Verify checkout files
+        run: |
+          pwd
+          ls -la
+          test -s package-lock.json
       - run: npm ci
       - run: npm run test
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
-
