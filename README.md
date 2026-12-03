@@ -1,6 +1,6 @@
 # Apiary API Playground
 
-A focused API workspace for learning, prototyping, and exploring a safe local demo service. Compose requests, inspect responses, save a collection, and replay recent calls in a calm, responsive interface.
+A focused API workspace for learning, prototyping, and exploring a safe demo service. Compose requests, inspect responses, save a collection, and replay recent calls in a calm, responsive interface. The public Netlify version routes the same fixed demo endpoints through a Netlify Function.
 
 ## Screenshot
 
@@ -18,7 +18,7 @@ A focused API workspace for learning, prototyping, and exploring a safe local de
 
 ## Safety and scope
 
-This is a local learning environment. The request builder and imported collection validator accept only `/api/demo/*` paths, and the included server binds to `127.0.0.1`. There is no arbitrary target URL or outbound request proxy. Editable headers are sent to the local demo service only. The `demo-token` value is a public fixture used by the local profile route; never reuse it as a real credential.
+This is a learning environment. The request builder and imported collection validator accept only `/api/demo/*` paths. There is no arbitrary target URL or outbound request proxy. Editable headers are sent to the demo service only. The `demo-token` value is a public fixture used by the profile route; never reuse it as a real credential. Demo task state is in memory and can reset when a serverless function instance restarts.
 
 ## Requirements
 
@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://127.0.0.1:3002](http://127.0.0.1:3002). The Vite client and Express API start together. To configure the API port, copy `.env.example` to `.env`; the default API port is `3003`.
+Open [http://127.0.0.1:3002](http://127.0.0.1:3002). The Vite client and Express API start together. To configure the API port, copy `.env.example` to `.env`; the default API port is `3003`. Netlify uses `netlify/functions/demo.mts` for the same-origin demo routes.
 
 Try the sample requests in the left sidebar. The profile route uses the included `Bearer demo-token`. Task fixture data is held in memory and resets when the API restarts. Request collections and the most recent 40 history entries are stored in browser local storage.
 
